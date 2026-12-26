@@ -1,61 +1,78 @@
 <div align="center">
-  <img src="icon128.png" alt="BookmarkMatch Logo" width="120">
-  
-  # ✨ BookmarkMatch (Powered with AI)
-  **An easy way to find relevant bookmarks on search engines.**
+
+<img src="icon128.png" alt="BookmarkMatch icon" width="96" height="96">
+
+# BookmarkMatch
+
+**Your saved bookmarks, surfaced right inside your search results.**
+
+![Platform](https://img.shields.io/badge/platform-Chrome%20extension-blue)
+![Version](https://img.shields.io/badge/version-3.2-orange)
+
 </div>
 
-<br>
-
-BookmarkMatch is a smart Chrome Extension that acts as a second brain for your saved links. Whenever you search for a topic on Google, this extension instantly searches your saved Chrome bookmarks and displays relevant matches right at the top of your search results. 
-
-It works immediately out-of-the-box using an advanced, Boolean-based local search engine. Want even smarter results? Link a free Gemini API key to semantically match the *intent* of your search!
+BookmarkMatch is a Chrome extension that acts as a second brain for your saved links. Whenever you search for a topic, it searches your Chrome bookmarks and shows the relevant matches at the top of the results. It works out of the box with a Boolean local search engine, and an optional free Gemini API key adds semantic matching on top.
 
 <div align="center">
-  <img src="screenshot.png" alt="BookmarkMatch in action on Google Search" width="700">
+
+<img src="screenshot.png" alt="BookmarkMatch on a search results page" width="760">
+
 </div>
 
-## 🚀 Features
-* **🔍 Advanced Local Search (No API required):** Works instantly offline! Uses an "Everything-style" strict Boolean engine for power users (see syntax below).
-* **🧠 AI-Powered Semantic Search (Optional):** Link a Gemini API key to go beyond exact words. The AI understands the context and intent of your search for magical accuracy.
-* **👻 Non-Intrusive UI:** Blends natively into Google Search (supports Light & Dark mode) and stays completely hidden if no matches are found.
-* **🛡️ Privacy First:** Your bookmarks never leave your browser unless you explicitly choose to enable the AI API key.
-* **⚙️ Customizable:** Turn the extension on/off and choose exactly how many matches to display via the popup menu.
+## Features
 
-## ⌨️ Advanced Local Search Syntax
-If you are using BookmarkMatch *without* an API key, the local engine acts like a strict developer tool (inspired by the "Everything" search engine). You can use operators directly in your Google search to precisely filter your bookmarks:
+| Feature | What it does |
+| --- | --- |
+| **Local search, no API** | Works offline with a strict Boolean engine for power users. |
+| **AI semantic search, optional** | Link a Gemini API key and the search matches intent, not just words. |
+| **Non-intrusive** | Blends into the search page, supports light and dark mode, and stays hidden when nothing matches. |
+| **Privacy first** | Bookmarks never leave the browser unless you turn the AI key on. |
+| **Customisable** | Turn the extension on or off and choose how many matches to show, from the popup. |
 
-* **`Space` (AND):** Matches bookmarks that contain *both* keywords anywhere in the title or URL.
-* **`" "` (Exact Phrase):** Matches bookmarks only if the words appear in that exact, specific order.
-* **`!` (NOT):** Strictly *excludes* any bookmarks containing the word immediately following the exclamation mark.
-* **`|` (OR):** Matches bookmarks that contain *either* the word before or the word after the pipe symbol.
+## Search syntax
 
-*Note: Once filtered, the engine scores the surviving bookmarks based on title relevance and keyword weight to ensure the absolute best matches float to the top.*
+The local engine takes operators straight from your search box:
 
-## 🛠️ How to Install
-Since this extension is not on the Chrome Web Store yet, you can install it manually in Developer Mode.
+| Operator | Meaning |
+| --- | --- |
+| `Space` | AND: both keywords appear in the title or URL. |
+| `" "` | Exact phrase, in that order. |
+| `!` | NOT: excludes bookmarks containing the next word. |
+| `\|` | OR: either word matches. |
 
-1. Download or clone this repository to your computer.
-2. Open Google Chrome and go to `chrome://extensions/`.
-3. Turn on **Developer mode** (toggle switch in the top right corner).
-4. Click the **Load unpacked** button in the top left.
-5. Select the folder where you downloaded this code.
+## Install
 
-## ⚙️ Setup Instructions
-1. Pin the extension to your Chrome toolbar.
-2. Click the ✨ BookmarkMatch icon.
-3. **(Optional but recommended)** Get a free API key from [Google AI Studio](https://aistudio.google.com/).
-4. Paste your API key into the extension menu and click **Save**.
-5. Go to Google and search for something you have bookmarked!
+1. Download or clone this repository.
+2. Open `chrome://extensions`, turn on Developer mode, and choose **Load unpacked**.
+3. Pick this folder, then pin the extension.
 
-## 💻 Tech Stack
-* HTML / CSS / JavaScript
-* Chrome Extensions API (Manifest V3 / Storage / Bookmarks)
-* Advanced Boolean Search Algorithm
-* Google Gemini API
+## Requirements
 
----
+- Google Chrome or a Chromium-based browser with extension support.
+- A Gemini API key only if you want the AI search.
+
+## Project structure
+
+```
+BookmarkMatch-Extension/
+├── manifest.json        extension manifest (Manifest V3)
+├── background.js        the search service worker
+├── content.js           the panel injected into search results
+├── popup.html/css/js    the toolbar popup
+├── styles.css           the injected panel styles
+└── icon16/32/48/128.png the extension icons
+```
+
+## Branches and releases
+
+`main` is the only branch, and every change lands on it. The extension is loaded from the folder itself; there is no packaged build.
+
+## License
+
+No licence file is included in this repository yet.
 
 <div align="center">
-  <i>✨ Brought to you by <b>vibe coding</b> and <b>Gemini 3.1 Pro</b> ✨</i>
+
+**brought to you by [Instinct](https://instinct.com)**
+
 </div>

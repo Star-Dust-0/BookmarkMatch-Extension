@@ -1,35 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!-- This line fixes the broken emojis! -->
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BookmarkMatch</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h2>✨ BookmarkMatch</h2>
-  <div style="font-size: 12px; color: #5f6368; margin-top: -10px; margin-bottom: 15px;">Powered with AI</div>
-  
+  <header class="app-header">
+    <h1>BookmarkMatch</h1>
+    <p class="app-subtitle">Powered with AI</p>
+  </header>
+
   <div class="setting-row">
-  <!-- ... (keep the rest of your popup.html exactly the same) -->
-    <label for="toggle-status">Enable Extension</label>
+    <label for="toggle-status">Enable extension</label>
     <label class="switch">
       <input type="checkbox" id="toggle-status">
       <span class="slider round"></span>
     </label>
   </div>
 
-  <div class="setting-row vertical">
-    <label for="api-key">Gemini API Key</label>
-    <input type="password" id="api-key" placeholder="Paste your API key here...">
+  <div class="setting-block">
+    <label for="api-key">Gemini API key</label>
+    <div class="input-with-button">
+      <input type="password" id="api-key" placeholder="Paste your API key" autocomplete="off" spellcheck="false">
+      <button type="button" id="toggle-key" class="ghost-btn" aria-label="Show API key" title="Show API key">Show</button>
+    </div>
+    <div class="inline-row">
+      <button type="button" id="test-key" class="secondary-btn">Test key</button>
+      <a class="helper-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get a free key</a>
+    </div>
+    <p id="key-status" class="key-status" role="status"></p>
   </div>
 
-  <div class="setting-row vertical">
-    <label for="max-matches">Number of matches to show</label>
+  <div class="setting-block">
+    <label for="ai-model">AI model</label>
+    <select id="ai-model">
+      <option value="gemini-2.5-flash">gemini-2.5-flash (default)</option>
+      <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+    </select>
+  </div>
+
+  <div class="setting-block">
+    <label for="max-matches">Number of matches</label>
     <input type="number" id="max-matches" min="1" max="10" value="5">
   </div>
 
-  <button id="save-btn">Save Settings</button>
-  <div id="status-msg"></div>
+  <div class="setting-block">
+    <label for="placement">Panel placement</label>
+    <select id="placement">
+      <option value="auto">Auto (sidebar when wide)</option>
+      <option value="top">Top of results</option>
+      <option value="sidebar">Sidebar</option>
+    </select>
+  </div>
+
+  <div class="setting-row">
+    <label for="show-empty">Show card when no matches</label>
+    <label class="switch">
+      <input type="checkbox" id="show-empty">
+      <span class="slider round"></span>
+    </label>
+  </div>
+
+  <button id="save-btn" class="primary-btn">Save settings</button>
+  <div id="status-msg" class="status-msg" role="status"></div>
 
   <script src="popup.js"></script>
 </body>

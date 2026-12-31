@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BookmarkMatch",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "An easy way to find relevant bookmarks on search engines. Powered with AI.",
   "icons": {
     "16": "icon16.png",
@@ -51,31 +51,35 @@
         "*://*.google.pl/search?*",
         "*://*.google.com.mx/search?*"
       ],
-      "js": ["content.js"]
+      "js": [
+        "content.js"
+      ]
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["styles.css"],
+      "resources": [
+        "styles.css"
+      ],
       "matches": [
-        "*://*.google.com/search?*",
-        "*://*.google.com.eg/search?*",
-        "*://*.google.com.sa/search?*",
-        "*://*.google.ae/search?*",
-        "*://*.google.co.uk/search?*",
-        "*://*.google.ca/search?*",
-        "*://*.google.com.au/search?*",
-        "*://*.google.co.in/search?*",
-        "*://*.google.de/search?*",
-        "*://*.google.fr/search?*",
-        "*://*.google.es/search?*",
-        "*://*.google.it/search?*",
-        "*://*.google.nl/search?*",
-        "*://*.google.com.br/search?*",
-        "*://*.google.co.jp/search?*",
-        "*://*.google.com.tr/search?*",
-        "*://*.google.pl/search?*",
-        "*://*.google.com.mx/search?*"
+        "*://*.google.com/*",
+        "*://*.google.com.eg/*",
+        "*://*.google.com.sa/*",
+        "*://*.google.ae/*",
+        "*://*.google.co.uk/*",
+        "*://*.google.ca/*",
+        "*://*.google.com.au/*",
+        "*://*.google.co.in/*",
+        "*://*.google.de/*",
+        "*://*.google.fr/*",
+        "*://*.google.es/*",
+        "*://*.google.it/*",
+        "*://*.google.nl/*",
+        "*://*.google.com.br/*",
+        "*://*.google.co.jp/*",
+        "*://*.google.com.tr/*",
+        "*://*.google.pl/*",
+        "*://*.google.com.mx/*"
       ]
     }
   ]

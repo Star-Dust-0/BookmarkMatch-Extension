@@ -7,7 +7,7 @@
 **Your saved bookmarks, surfaced right inside your search results.**
 
 ![Platform](https://img.shields.io/badge/platform-Chrome%20extension-blue)
-![Version](https://img.shields.io/badge/version-4.0.0-orange)
+![Version](https://img.shields.io/badge/version-4.0.1-orange)
 
 </div>
 
